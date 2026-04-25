@@ -11,3 +11,4 @@ externalNativeBuild/
 /.kotlin/
 .orchestrator/logs/
 .orchestrator/state/
+artifacts/git/
