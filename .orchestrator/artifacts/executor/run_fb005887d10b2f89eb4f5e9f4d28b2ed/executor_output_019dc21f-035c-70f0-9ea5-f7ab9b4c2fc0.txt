@@ -1,0 +1,17 @@
+Implemented the bounded gameplay-polish slice under `app/**`.
+
+Changed:
+- Hardened `SudokuSessionEngine` so notes mode, undo, and redo are guarded while paused/completed.
+- Added polished player feedback in `SudokuViewModel` for given-cell protection, notes toggles, erase, hints, mistakes, undo/redo, restart, and invalid actions.
+- Added an in-app Help surface covering controls, notes, hints, mistakes, pause, and save/resume.
+- Refined Compose gameplay UI with a feedback banner, better header actions, stable board sizing, clearer pencil marks, completed digit states, and accessibility semantics/content descriptions for board cells, keypad, and tools.
+- Expanded session tests for hint targeting, note cleanup, erase/undo notes behavior, fixed-cell protection, and paused/completed-state guards.
+
+Validation:
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace` passed.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace` passed.
+
+Device/emulator check:
+- `adb devices` returned no connected devices.
+- `avdmanager list avd` returned no configured AVDs.
+- `%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe` was not present, so manual emulator playthrough remains blocked in this environment.

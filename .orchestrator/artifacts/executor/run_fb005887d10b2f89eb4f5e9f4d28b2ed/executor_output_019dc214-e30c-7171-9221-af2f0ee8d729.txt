@@ -1,0 +1,27 @@
+Implemented the next product-quality slice.
+
+Concrete work completed:
+- Added real saved-game launch flow: saved sessions now appear as a polished `Continue`/`New` choice instead of dropping straight into the board.
+- Hardened session persistence with `sudoku-session-v2`, including board values, notes, selected cell, notes mode, status, elapsed time, hints, mistakes, undo history, and redo stack.
+- Added destructive new-game confirmation when replacing an unfinished puzzle.
+- Added lifecycle-aware background behavior: app pauses and persists on `onStop` by default, controlled by a persisted preference.
+- Added local stats foundation: completed games, best/last time by difficulty, hints, and mistakes.
+- Added persisted play preferences: show mistakes, same-number highlighting, pause-on-background.
+- Polished Compose surfaces: continue card, stats card, preferences dialog, replace confirmation, better game header stats, best-time display, completed digit feedback, and preference-aware board highlighting.
+- Expanded tests for session serialization/restoration, stats recording/codecs, preferences codecs, and existing domain behavior.
+
+Validation:
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace`
+  - Passed after fixing one stats codec test issue.
+  - 17 debug unit tests, 0 failures.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace`
+  - `BUILD SUCCESSFUL`
+  - Debug/release unit tests passed.
+  - Lint: `0 errors, 9 warnings` remaining warnings are version-currency warnings.
+  - Debug APK generated: `app/build/outputs/apk/debug/app-debug.apk`.
+
+Device/emulator blocker:
+- `adb devices` returned no attached devices.
+- `avdmanager list avd` returned no configured Android Virtual Devices.
+- No emulator binary was found at `%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe`.
+- Manual emulator/mobile-width playthrough is still blocked by local environment availability.

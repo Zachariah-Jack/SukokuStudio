@@ -1,0 +1,21 @@
+Implemented the puzzle-engine quality slice under `app/**`.
+
+Concrete work:
+- Hardened `SudokuPuzzle` validation so solutions must be solved classic grids, givens must not conflict, and every given must match the solution.
+- Added explicit difficulty metadata: user-facing descriptions, generation goals, clue ranges, empty-cell ranges, and clue-count acceptance helpers.
+- Added solver APIs for `hasUniqueSolution()` and public consistency checks.
+- Tightened `ClassicPuzzleGenerator` so it only returns puzzles inside the selected difficulty clue range with a verified single solution; failed bounded generation now throws `PuzzleGenerationException` instead of exposing an out-of-range fallback.
+- Added generation failure/retry UX in the ViewModel and Compose new-game flow, plus clearer loading copy while uniqueness is being checked.
+- Surfaced difficulty metadata in home/new-game UI with polished descriptions, clue ranges, open-cell ranges, and uniqueness language.
+- Expanded tests for uniqueness, multiple-solution boards, consistent unsolvable boards, invalid puzzle rejection, generated givens matching solutions, and difficulty metadata/range behavior.
+
+Validation:
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace` passed.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace --console=plain` passed with `BUILD SUCCESSFUL in 8s`.
+
+Device/emulator check:
+- `adb devices` showed no attached devices.
+- `avdmanager list avd` showed no configured AVDs.
+- `%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe` was not present.
+
+Manual Android playthrough remains blocked by the missing connected device/emulator environment.

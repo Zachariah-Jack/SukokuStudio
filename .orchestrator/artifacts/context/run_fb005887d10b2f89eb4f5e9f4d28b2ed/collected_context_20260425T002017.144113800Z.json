@@ -1,0 +1,33 @@
+{
+  "focus": "Retrieve the specific required context that is still missing before making the first multi-file Android bootstrap change.",
+  "questions": [
+    "What product scope and quality constraints are recorded in .orchestrator/brief.md?",
+    "What append-only steering or taste guidance is recorded in .orchestrator/human-notes.md?",
+    "What is the current repository root listing so the bootstrap does not overwrite or conflict with existing files?"
+  ],
+  "results": [
+    {
+      "requested_path": ".orchestrator/brief.md",
+      "resolved_path": "D:\\Projects\\Sudoku\\.orchestrator\\brief.md",
+      "kind": "file",
+      "preview": "# Sudoku Brief\n\n## App Name\n- Sudoku Studio\n\n## One-Sentence Summary\n- A beautifully polished native Android Sudoku app focused on traditional 9x9 play first, with a clean architecture that can grow into additional Sudoku variants later.\n\n## Product Vision\n- Build a Sudoku app that feels good enough to stand beside strong Play Store Sudoku apps in everyday use, while being fully owned, customizable, and maintainable.\n- Deliver a satisfying classic Sudoku experience first: fast, readable, touch-friendly, elegant, and dependable on Android phones.\n- Lay the foundation for future Sudoku rule variants without forcing a rewrite of the core puzzle model, rule engine, game-session state, or interaction model.\n\n## Target Users\n- Primary users: Android players who want a polished, distraction-free Sudoku app with expected modern conveniences such as notes, undo, hints, and automatic save/resume.\n- Secondary users: the app owner/developer, who wants a maintainable Android codebase that can later expand into a broader Sudoku platform.\n- User expectations: strong visual clarity, comfortable touch controls, reliable puzzle logic, smooth state handling, and no “prototype” feeling.\n\n## Core User Problems\n- Many existing Sudoku apps are cluttered, ad-heavy, visually cheap, or overloaded with junk.\n- Simple Sudoku clones often work mechanically but feel unfinished: awkward touch input, poor notes flow, weak feedback, ugly layouts, or unreliable save/resume.\n- Extending a one-off classic Sudoku implementation into future variants becomes painful if rules, validation, and UI assumptions are hardcoded too early.\n\n## Primary Use Cases\n- Start a new classic Sudoku game by difficulty.\n- Continue an in-progress game exactly where the player left off.\n- Enter values quickly through touch, with clean support for Android back/navigation behavior.\n- Toggle pencil/notes mode and manage candidate notes comfortably.\n- Use undo/redo, erase, hint, pause, restart, and validation-related helpers during play.\n- Enjoy a readable, attractive boar",
+      "truncated": true
+    },
+    {
+      "requested_path": ".orchestrator/human-notes.md",
+      "resolved_path": "D:\\Projects\\Sudoku\\.orchestrator\\human-notes.md",
+      "kind": "file",
+      "preview": "# Human Notes\n\nThis file is append-only human steering context for the Sudoku Android repo.\nAppend new notes at the bottom. These notes are raw input for the planner and\nexecutor; they are not stable source-of-truth decisions unless later moved to\ndecisions.md.\n\n## Format\nYYYY-MM-DD HH:MM\n- note\n\n## Notes\nAppend new notes below this line.\n"
+    },
+    {
+      "requested_path": ".",
+      "resolved_path": "D:\\Projects\\Sudoku",
+      "kind": "dir",
+      "entries": [
+        ".git\\",
+        ".orchestrator\\",
+        "AGENTS.md"
+      ]
+    }
+  ]
+}

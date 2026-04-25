@@ -1,0 +1,21 @@
+Implemented the bounded product-polish slice under `app/**`.
+
+Changed:
+- Added testable UI-facing summary/formatting helpers in `UiFormatters.kt` for elapsed time, best-time labels, board progress, difficulty stats, and completion summaries.
+- Polished home/stats flow: clearer “Settings” copy, improved saved-game progress display, richer empty/no-history stats handling, and better selected-difficulty record presentation.
+- Refined gameplay header for phone widths with balanced Help/Settings/New actions and consistent best-time formatting.
+- Improved dialogs and copy for restart confirmation, replace-new-game confirmation, pause, preferences, generation failure/retry, and completion.
+- Reworked completion presentation with clear time, difficulty, best, completed-games, hints, mistakes, and best-time messaging.
+- Added `UiFormattersTest` coverage for time formatting, empty/played stats summaries, completion summary behavior, and board progress formatting.
+
+Validation:
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:lintDebug --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace --console=plain` passed with `BUILD SUCCESSFUL in 35s`.
+
+Device/emulator check:
+- `adb devices` showed no attached devices.
+- `avdmanager list avd` showed no configured AVDs.
+- `%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe` was not present.
+
+Manual Android playthrough remains blocked by the missing device/emulator environment.

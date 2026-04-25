@@ -1,0 +1,26 @@
+Completed the API 35 emulator runtime-QA slice.
+
+Work done:
+- Installed missing SDK components with `sdkmanager`: Android Emulator `36.5.11`, Android 35 platform, and `system-images;android-35;google_apis;x86_64`.
+- Created AVD `SudokuStudio_API35_Tablet` using Pixel Tablet profile.
+- Booted the AVD, verified `adb` device `emulator-5554`, installed and launched Sudoku Studio.
+- Added connected Compose smoke QA:
+  - `app/src/androidTest/java/com/sudokustudio/SudokuStudioSmokeTest.kt`
+  - `androidTestImplementation` deps in `app/build.gradle.kts`
+- Added stable Compose test tags for keypad/tool controls and an accessibility description for paused resume.
+- Captured runtime artifacts under `.orchestrator/artifacts/executor/runtime-qa-api35/`: launch/logcat, connected-test screenshot/logcat, light/dark/rotated screenshots, device size/density/version, connected test XML.
+
+Validation:
+- `.\gradlew.bat :app:installDebug --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:connectedDebugAndroidTest --no-daemon --stacktrace --console=plain` passed: 1 test, 0 failures on `SudokuStudio_API35_Tablet(AVD) - 15`.
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:lintDebug --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace --console=plain` passed with exit code 0.
+
+Environment:
+- SDK root: `C:\Users\ZachMurray\AppData\Local\Android\Sdk`
+- AVD path: `C:\Users\ZachMurray\.android\avd\SudokuStudio_API35_Tablet.avd`
+- Emulator was stopped after QA; `adb devices` was empty afterward.
+
+Remaining validation gap:
+- Automated emulator smoke QA ran, but a serious human manual playthrough is still needed before claiming finished dev-build completion: full puzzle completion, long save/resume cycle, TalkBack pass, subjective phone-width polish review, and repeated play through all difficulty levels.

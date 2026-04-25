@@ -1,0 +1,20 @@
+Implemented the pre-manual-QA hardening slice under `app/**`.
+
+Concrete work:
+- Fixed a lifecycle edge case: activity configuration changes now persist without auto-pausing; true backgrounding still follows the user’s pause preference.
+- Added `SudokuLifecyclePolicy` plus unit tests for background/rotation pause behavior.
+- Added Compose previews for key phone-width states: empty home, saved-game home, gameplay light/dark, new-game failure, preferences, help, pause, and completion.
+- Tightened light/dark system bar theme resources and fixed the lint issue without suppressions.
+- Kept the existing app identity/resources intact and verified the launcher icon/resource path still builds.
+
+Validation:
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:lintDebug --no-daemon --stacktrace --console=plain` initially caught `windowLightNavigationBar` API 27 usage with minSdk 26; fixed by removing that attr. Final run passed.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace --console=plain` passed with `BUILD SUCCESSFUL in 36s`.
+
+Device/emulator check:
+- `adb devices` showed no attached devices.
+- `avdmanager list avd` showed no configured AVDs.
+- `%LOCALAPPDATA%\Android\Sdk\emulator\emulator.exe` was not present.
+
+Manual QA remains the external blocker. Scenarios still needing real device/emulator playthrough: launch/install, compact phone layout in light/dark, start each difficulty, continue saved game, full puzzle completion, notes/hints/erase/undo/redo, mistake/highlight preferences, pause/resume/back behavior, restart/new-game confirmations, background/reopen/rotation persistence, completion stats, and TalkBack/accessibility sanity on board and controls.

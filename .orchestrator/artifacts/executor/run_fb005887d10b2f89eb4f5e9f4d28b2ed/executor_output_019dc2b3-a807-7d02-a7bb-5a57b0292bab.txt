@@ -1,0 +1,23 @@
+Recovered and stabilized the runtime QA slice.
+
+Changed/kept:
+- Added stable cell/preference test tags in [SudokuStudioApp.kt](D:/Projects/Sudoku/app/src/main/java/com/sudokustudio/ui/SudokuStudioApp.kt).
+- Stabilized the connected Compose test in [SudokuStudioSmokeTest.kt](D:/Projects/Sudoku/app/src/androidTest/java/com/sudokustudio/SudokuStudioSmokeTest.kt) by scrolling to offscreen phone controls before tapping them.
+- Preserved useful artifacts and added a recovery summary at `.orchestrator/artifacts/executor/runtime-qa-recovery/recovery-summary.md`.
+
+Recovery inspection:
+- No emulator/qemu processes were running at start.
+- `adb devices -l` showed no attached devices.
+- Existing phone/tablet runtime artifacts were present under `.orchestrator/artifacts/executor/`.
+
+Validation run:
+- `.\gradlew.bat :app:assembleDebugAndroidTest --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:testDebugUnitTest --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:lintDebug --no-daemon --stacktrace --console=plain` passed.
+- `.\gradlew.bat :app:build --no-daemon --stacktrace --console=plain` passed.
+- One bounded connected run on `SudokuStudio_API35_Phone` passed: 1 test, 0 failures, Android 15/API 35, 1080x2400, 420 dpi.
+
+What remains:
+- No emulator processes left running.
+- No current build/test blocker found.
+- Remaining completion risk is manual/subjective QA: full human solve-through, physical-phone touch comfort, visual polish judgment, and TalkBack/readout review beyond automated selectors.

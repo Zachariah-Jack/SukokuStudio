@@ -1,0 +1,96 @@
+{
+  "focus": "Inspect the existing Android project structure, repo instructions, and any orchestrator roadmap/decision state before choosing the first implementation slice.",
+  "questions": [
+    "What Android/Kotlin/Compose project files and source layout currently exist?",
+    "What repo-specific instructions or existing roadmap/decision notes must be followed?",
+    "What gameplay, persistence, UI, and test implementation already exists, if any?"
+  ],
+  "results": [
+    {
+      "requested_path": "AGENTS.md",
+      "resolved_path": "D:\\Projects\\Sudoku\\AGENTS.md",
+      "kind": "file",
+      "preview": "# AGENTS.md\n\nThis repo is being built through a planner-led orchestrator workflow.\n\n## Read Before Non-Trivial Changes\n\nBefore making a multi-file or workflow-shaping change, read:\n1. .orchestrator/brief.md\n2. .orchestrator/roadmap.md\n3. .orchestrator/decisions.md\n4. .orchestrator/human-notes.md\n\n## Working Rules\n\n- Keep diffs tight, real, and reviewable.\n- Prefer bounded implementation slices with explicit acceptance criteria.\n- Preserve human-authored product context in .orchestrator/.\n- Run the narrowest relevant tests after changes.\n- Put orchestration-owned artifacts under .orchestrator/artifacts/.\n- Do not write orchestration summaries or repo-analysis files into repo root unless the task explicitly requires it.\n- Respect existing repo conventions before introducing new ones.\n"
+    },
+    {
+      "requested_path": ".orchestrator/roadmap.md",
+      "resolved_path": "D:\\Projects\\Sudoku\\.orchestrator\\roadmap.md",
+      "kind": "file",
+      "preview": "# Sudoku Roadmap\n\n## Mission\n- Build a polished native Android Sudoku app that feels complete and enjoyable in daily use.\n- Ship traditional 9x9 Sudoku first, while keeping the architecture ready for future Sudoku variants.\n- Reach a true finished dev build, not just a playable prototype.\n\n## Source of Truth / How to Use This Roadmap\n- `brief.md` defines the product, scope, and quality bar.\n- `decisions.md` records durable architecture and workflow choices.\n- `human-notes.md` is append-only steering context and taste guidance.\n- This roadmap is the working implementation plan and quality gate for the Sudoku repo.\n- The planner should use this roadmap to sequence work, judge progress, and avoid premature completion.\n\n## Current Status Snapshot\n- Current phase: project bootstrap.\n- Current product surface: none yet; target is a polished native Android Sudoku app.\n- Immediate challenge: avoid stopping at a technically functional but visually rough build.\n- Current validation expectation: local Gradle build, automated tests for core logic, and manual playthrough on emulator plus phone-sized layouts.\n\n## Definition of Done\nThe work is done only when all of the following are true:\n\n- The app builds locally and launches into a clean, polished, understandable Android experience.\n- A user can start a new classic 9x9 Sudoku puzzle at multiple difficulty levels.\n- Puzzle generation produces valid, solvable classic Sudoku puzzles suitable for play.\n- The gameplay loop is fully usable:\n  - select cells\n  - enter digits\n  - erase digits\n  - toggle notes mode\n  - add and remove pencil marks\n  - undo and redo moves\n  - request hints\n  - restart puzzle\n  - pause and resume\n  - finish puzzle and see a polished completion state\n- Board feedback is complete and pleasant:\n  - selected cell highlighting\n  - row/column/box emphasis\n  - same-number highlighting\n  - clear note rendering\n  - conflict or mistake feedback\n  - completed-number/state feedback where appropriate\n- Save/resume works reliably after app backgrounding, process recr",
+      "truncated": true
+    },
+    {
+      "requested_path": ".orchestrator/decisions.md",
+      "resolved_path": "D:\\Projects\\Sudoku\\.orchestrator\\decisions.md",
+      "kind": "file",
+      "preview": "# Sudoku Decisions\n\n## Product Decisions\n\n### Native Android Is The First Shipping Target\n- Date: 2026-04-24\n- Decision: Build the first finished version as a native Android app.\n- Reason: The user wants their own Android Sudoku app rather than a web-first clone, and a polished Android-native experience best matches that goal.\n- Alternatives Considered: Web-first PWA; Flutter; game-engine route.\n- Impact: The codebase, UX decisions, lifecycle handling, and validation flow should all optimize for Android first.\n- Revisit Trigger: Only if the user explicitly changes platform direction.\n\n### Classic Sudoku Ships First\n- Date: 2026-04-24\n- Decision: Traditional 9x9 Sudoku is the only required gameplay mode for v1.\n- Reason: The user wants the classic experience finished properly before expanding into other variants.\n- Alternatives Considered: Shipping multiple variants immediately.\n- Impact: Future variant support matters architecturally, but not at the expense of finishing classic mode.\n- Revisit Trigger: After classic mode is genuinely complete.\n\n### Variant-Ready Architecture Is Required\n- Date: 2026-04-24\n- Decision: The implementation should avoid hardcoding classic-only assumptions throughout the app.\n- Reason: The user wants several other Sudoku variants later.\n- Alternatives Considered: One-off classic implementation that would be hard to extend.\n- Impact: Domain models, validation, hinting, and board rules should have obvious extension points for future variant rules.\n- Revisit Trigger: When an actual second variant is added and the abstraction proves insufficient.\n\n### Completion Requires Product Quality, Not Mere Functionality\n- Date: 2026-04-24\n- Decision: The planner must not treat “board works” as equivalent to “product complete.”\n- Reason: Sudoku clones often stall at functionality and miss the polish players actually care about.\n- Alternatives Considered: Completing once a puzzle can technically be played.\n- Impact: Persistence, notes flow, quality-of-life features, polish, and validation rema",
+      "truncated": true
+    },
+    {
+      "requested_path": "settings.gradle",
+      "resolved_path": "D:\\Projects\\Sudoku\\settings.gradle",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "settings.gradle.kts",
+      "resolved_path": "D:\\Projects\\Sudoku\\settings.gradle.kts",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "build.gradle",
+      "resolved_path": "D:\\Projects\\Sudoku\\build.gradle",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "build.gradle.kts",
+      "resolved_path": "D:\\Projects\\Sudoku\\build.gradle.kts",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/build.gradle",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\build.gradle",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/build.gradle.kts",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\build.gradle.kts",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/src/main/AndroidManifest.xml",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\src\\main\\AndroidManifest.xml",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/src/main/java",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\src\\main\\java",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/src/main/kotlin",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\src\\main\\kotlin",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/src/test",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\src\\test",
+      "kind": "missing",
+      "detail": "path_not_found"
+    },
+    {
+      "requested_path": "app/src/androidTest",
+      "resolved_path": "D:\\Projects\\Sudoku\\app\\src\\androidTest",
+      "kind": "missing",
+      "detail": "path_not_found"
+    }
+  ]
+}

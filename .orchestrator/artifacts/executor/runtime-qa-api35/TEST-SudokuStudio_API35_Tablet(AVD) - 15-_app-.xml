@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.sudokustudio.SudokuStudioSmokeTest" tests="1" failures="0" errors="0" skipped="0" time="10.425" timestamp="2026-04-25T03:05:06" hostname="localhost">
+  <properties>
+    <property name="device" value="SudokuStudio_API35_Tablet(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="corePlaySurfacesAreReachableOnDevice" classname="com.sudokustudio.SudokuStudioSmokeTest" time="9.021" />
+</testsuite>
